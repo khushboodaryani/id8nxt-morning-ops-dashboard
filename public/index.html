@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Morning Ops Dashboard</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<header>
+  <h1>Morning Ops Dashboard</h1>
+  <p id="range" class="muted"></p>
+</header>
+
+<section id="alerts" aria-live="polite"></section>
+
+<section class="filters">
+  <label>Service
+    <select id="service"><option value="all">All services</option></select>
+  </label>
+  <label>From <input type="date" id="from" /></label>
+  <label>To <input type="date" id="to" /></label>
+  <button id="reset" type="button">Reset</button>
+</section>
+
+<section class="kpis">
+  <div class="card"><span class="label">Total requests</span><strong id="k-requests">–</strong></div>
+  <div class="card"><span class="label">Error rate</span><strong id="k-errors">–</strong></div>
+  <div class="card"><span class="label">Total cost</span><strong id="k-cost">–</strong></div>
+  <div class="card"><span class="label">Needs attention</span><strong id="k-worst">–</strong></div>
+</section>
+
+<section>
+  <h2>Daily error rate (%)</h2>
+  <div id="chart" class="chart" role="img" aria-label="Bar chart of daily error rate"></div>
+</section>
+
+<section>
+  <h2>Services</h2>
+  <table>
+    <thead><tr>
+      <th>Service</th><th>Requests</th><th>Error rate</th><th>Avg p95</th>
+      <th>Max p95</th><th>Cost</th><th>Trend (7d vs prior 7d)</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</section>
+
+<footer id="quality" class="muted"></footer>
+<script src="/app.js"></script>
+</body>
+</html>
